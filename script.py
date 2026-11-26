@@ -2,45 +2,39 @@
 # Adjatay Johnson
 
 import datetime
-import csv
 
-patients = [
-    {
-        "patient_id": "PAT-001",
-        "first_name": "John",
-        "last_name": "Doe",
-        "dob": "",
-        "sex": "",
-        "contact_number": "",
-        "illnesses": "",
-        "medical_records": [
-            {
-                "doctor" : "",
-                "date": "",
-                "records": ""
-            }
-        ],
-    }
-]
 
-appointments = [
-    {
-        "patient_id": "TMP-001",
-        "name": "Jane Doe",
-        "date": "",
-        "time": "",
-        "reason": "",
-        "status": ""
-    }
-]
-
-#function definitions
-def non_empty_text(value):
+def non_empty_text(prompt):
     while True:
-        if value == '':
-            value = input("Field cannot be empty: ")
-        else:
+        value = input(prompt).strip()
+        if value:
             return value
+        print("Input cannot be blank.")
 
 
+def integer_check(prompt, min_val, max_val):
+    while True:
+        try:
+            value = int(input(prompt).strip())
+            if min_val <= value <= max_val:
+                return value
+            print(f"Enter a number between {min_val} and {max_val}.")
+        except ValueError:
+            print("Invalid input. Enter a whole number.")
 
+
+def date_check(prompt, allow_future=False):
+    today = datetime.date.today()
+    while True:
+        raw = input(prompt).strip()
+        try:
+            parsed = datetime.datetime.strptime(raw, "%Y-%m-%d").date()
+        except ValueError:
+            print("Invalid date. Use YYYY-MM-DD.")
+            continue
+
+        if not allow_future and parsed > today:
+            print("Date cannot be in the future.")
+            continue
+
+        return parsed
