@@ -13,9 +13,13 @@ patients = [
         "sex": "",
         "contact_number": "",
         "illnesses": "",
-        "medical_records": {
-
-        },
+        "medical_records": [
+            {
+                "doctor" : "",
+                "date": "",
+                "records": ""
+            }
+        ],
     }
 ]
 
@@ -28,5 +32,15 @@ appointments = [
         "reason": "",
         "status": ""
     }
-
 ]
+
+#function definitions
+def non_empty_text(value):
+    while True:
+        if value == '':
+            value = input("Field cannot be empty: ")
+        else:
+            return value
+
+
+non_empty_text(input("Enter patient id: "))
