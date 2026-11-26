@@ -43,4 +43,4 @@ def non_empty_text(value):
             return value
 
 
-non_empty_text(input("Enter patient id: "))
+
