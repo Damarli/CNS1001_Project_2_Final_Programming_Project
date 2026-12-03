@@ -35,6 +35,7 @@ appointments = [
 
 sys_password = "admin123"
 
+
 def main_menu():
     print("\n" + "=" * 50)
     print("       CLINIC PATIENT MANAGEMENT SYSTEM       ")
@@ -77,16 +78,19 @@ def find_patient(search_value):
     return None
 
 
-def verify_password():
+def verify_password(exit_on_fail=False):
     attempt = 3
     while attempt > 0:
-        temp_password = input("Enter system password to authorize changes: ").strip()
+        temp_password = input("Enter system password to authorize: ").strip()
         if temp_password == sys_password:
             return True
         attempt -= 1
         if attempt > 0:
             print(f"Incorrect password. {attempt} attempt(s) left.")
-    print("[!] Authorization failed. Changes discarded.\n")
+    if exit_on_fail:
+        print("\n[!] Authorization failed after 3 attempts. Exiting system.")
+    else:
+        print("\n[!] Authorization failed after 3 attempts. Returning to main menu.\n")
     return False
 
 
@@ -105,6 +109,11 @@ def main():
     print("==================================================")
     print("    Welcome to the Clinic Patient Management System")
     print("==================================================")
+
+    if not verify_password(exit_on_fail=True):
+        return
+
+    print("\nAccess granted.\n")
 
     while True:
         main_menu()
@@ -151,9 +160,11 @@ def main():
                             "medical_records": []
                         }
 
-                        if verify_password():
-                            patients.append(new_patient)
-                            print(f"\n[Success] Patient {new_patient['patient_id']} ({temp_first_name} {temp_last_name}) registered successfully!\n")
+                        if not verify_password():
+                            break
+
+                        patients.append(new_patient)
+                        print(f"\n[Success] Patient {new_patient['patient_id']} ({temp_first_name} {temp_last_name}) registered successfully!\n")
 
                         if not add_more("Patient", "register"):
                             break
@@ -211,9 +222,11 @@ def main():
                             "status": "Scheduled"
                         }
 
-                        if verify_password():
-                            appointments.append(new_appointment)
-                            print(f"\n[Success] Appointment booked under {temp_id} for {temp_name} on {temp_date} at {temp_time}!\n")
+                        if not verify_password():
+                            break
+
+                        appointments.append(new_appointment)
+                        print(f"\n[Success] Appointment booked under {temp_id} for {temp_name} on {temp_date} at {temp_time}!\n")
 
                         if not add_more("Appointment", "book"):
                             break
@@ -245,9 +258,11 @@ def main():
                                 "records": temp_notes
                             }
 
-                            if verify_password():
-                                patient["medical_records"].append(new_record)
-                                print(f"\n[Success] Medical record added for {patient['patient_id']} on {temp_date}!\n")
+                            if not verify_password():
+                                break
+
+                            patient["medical_records"].append(new_record)
+                            print(f"\n[Success] Medical record added for {patient['patient_id']} on {temp_date}!\n")
 
                         if not add_more("Medical Record", "add"):
                             break
@@ -268,18 +283,20 @@ def main():
                         if patient is None:
                             print("Patient ID not found in system records.\n")
                         else:
-                            if verify_password():
-                                print("\n" + "-" * 50)
-                                print(f"  ID: {patient['patient_id']} | Name: {patient['first_name']} {patient['last_name']}")
-                                print(f"  DOB: {patient['dob']} | Sex: {patient['sex']} | Contact: {patient['contact_num']}")
-                                print(f"  Known Illnesses: {patient['illnesses']}")
-                                print("  Medical Records:")
-                                if not patient["medical_records"]:
-                                    print("    - None")
-                                else:
-                                    for r in patient["medical_records"]:
-                                        print(f"    - Date: {r['date']} | Doctor: {r['doctor']} | Notes: {r['records']}")
-                                print("-" * 50 + "\n")
+                            if not verify_password():
+                                break
+
+                            print("\n" + "-" * 50)
+                            print(f"  ID: {patient['patient_id']} | Name: {patient['first_name']} {patient['last_name']}")
+                            print(f"  DOB: {patient['dob']} | Sex: {patient['sex']} | Contact: {patient['contact_num']}")
+                            print(f"  Known Illnesses: {patient['illnesses']}")
+                            print("  Medical Records:")
+                            if not patient["medical_records"]:
+                                print("    - None")
+                            else:
+                                for r in patient["medical_records"]:
+                                    print(f"    - Date: {r['date']} | Doctor: {r['doctor']} | Notes: {r['records']}")
+                            print("-" * 50 + "\n")
 
                         if not add_more("Patient", "view"):
                             break
