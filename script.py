@@ -35,7 +35,6 @@ appointments = [
 
 sys_password = "admin123"
 
-
 def main_menu():
     print("\n" + "=" * 50)
     print("       CLINIC PATIENT MANAGEMENT SYSTEM       ")
