@@ -6,11 +6,10 @@
 ---
 
 ## b. Student Information
-* **Member 1:** Damarli Anderson — ID: `2501915`
-* **Member 2:** Adjatay Johnson — ID: `2409451`
-* **Course:** CNS1001 — Contemporary Programming (Semester 1, 2026)
+* **Member 1:** Damarli Anderson — ID: 2501915
+* **Member 2:** Adjatay Johnson — ID: 2409451
+* **Course:** CNS1001 — Contemporary Programming Sem 1 2026/27
 * **Institution:** University of Technology, Jamaica (School of Computing and Information Technology)
-* **Group Number:** `[Insert Group #]`
 
 ---
 
@@ -112,33 +111,32 @@ Would you like to register another Patient? (y/n): n
 ---
 
 ## j. Challenges and Lessons Learned
-* **Challenge 1 — Handling Both Registered and Walk-In Appointments:** Initially, appointments assumed every visitor already had a `PAT-###` ID. We solved this by adding a branch in Option 2 that checks whether the visitor is registered; if not, the system counts existing temporary records and generates a sequential `TMP-###` ID automatically.
-* **Challenge 2 — Preventing Unauthorized Modifications & Bad Inputs:** Ensuring that invalid dates or accidental blank entries did not corrupt dictionary fields required centralizing validation into dedicated helper functions (`non_empty_text()` and `date_check()`) and gating list updates behind `verify_password()`. We also learned how to resolve Git merge conflicts cleanly when collaborating across branches on GitHub.
+* **Challenge 1 — Handling Both Registered and Walk-In Appointments:** Initially, appointments assumed every visitor already had a `PAT-###` ID. We solved this by adding a branch in Option 2 that checks whether the visitor is registered; if not, the system counts existing temporary records and generates a sequential TMP-### ID automatically.
+* **Challenge 2 — Preventing Unauthorized Modifications & Bad Inputs:** Ensuring that invalid dates or accidental blank entries did not corrupt dictionary fields required centralizing validation into dedicated helper functions (non_empty_text() and date_check()) and gating list updates behind verify_password(). We also learned how to resolve Git merge conflicts cleanly when collaborating across branches on GitHub.
 
 ---
 
-## k. AI Assistance Disclosure and References
-* **AI Tool Used:** Google Gemini (Web).
-* **Types of Questions Asked:** Clarifying Python `match`/`case` syntax, debugging PyCharm static type-checker warnings on mixed lists/dictionaries, understanding Git merge conflict resolution, and structuring documentation to align with the project rubric.
-* **How Answers Were Checked:** Every code suggestion was reviewed line-by-line by both group members, adapted to match our own variable naming conventions and design structure, and manually tested in PyCharm across valid, invalid, and boundary inputs to confirm full understanding and error-free execution.
-* **Outside References:** Python 3 Official Documentation (`datetime` module and `match` statements).
+### k. AI Assistance Disclosure
+
+* **AI Tool Used:** Google Gemini
+* **Nature of Assistance:** Used strictly for learning concepts, clarifying Python syntax and match/case structure, and minor troubleshooting (such as understanding PyCharm type-checker hints and resolving a Git push/merge conflict). Additionally, assistance was needed for the creation of an .md file
 
 ---
 
 ## l. Declaration of Authorship
 > "We declare that this work is our own, that any AI assistance is fully disclosed in this README, and that each of us can explain every part of the submitted code."
 
-* **Signed:** Damarli Anderson (`2501915`)
-* **Signed:** Adjatay Johnson (`2409451`)
+* **Signed:** Damarli Anderson (2501915)
+* **Signed:** Adjatay Johnson (2409451)
 
 ---
 
 ## m. Member Contribution Report
-* **Damarli Anderson (`2501915`):**
-  * Designed the core data structures (`patients` and `appointments` lists of dictionaries) and `main_menu()` / `match`-`case` control flow.
-  * Implemented patient registration (`case 1`), appointment booking (`case 2`), and input validation helpers (`non_empty_text()`, `date_check()`).
-  * Conducted manual testing on registration, date boundary checks, and menu error handling, and co-authored `README.md`.
-* **Adjatay Johnson (`2409451`):**
-  * Implemented medical record additions (`case 3`), individual patient lookup (`case 4`), and the formatted Clinic System Status Report (`case 5`).
-  * Built `find_patient()`, `verify_password()`, and `add_more()` helper functions to enforce authorization and repeatable workflows.
-  * Conducted manual testing on password verification, record lookups, and report formatting, and co-authored `README.md`.
+* **Damarli Anderson (2501915):**
+  * Designed the core data structures (patients and appointments lists of dictionaries) and main_menu() / match-case control flow.
+  * Implemented patient registration (case 1), appointment booking (case 2), and input validation helpers (non_empty_text(), date_check()).
+  * Conducted manual testing on registration, date boundary checks, and menu error handling, and co-authored README.md.
+* **Adjatay Johnson (2409451):**
+  * Implemented medical record additions (case 3), individual patient lookup (case 4), and the formatted Clinic System Status Report (case 5).
+  * Built find_patient(), verify_password(), and add_more() helper functions to enforce authorization and repeatable workflows.
+  * Conducted manual testing on password verification, record lookups, and report formatting, and co-authored README.md.
