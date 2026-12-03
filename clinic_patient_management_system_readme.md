@@ -47,21 +47,12 @@ When executed, `main()` displays a welcome banner and enters a continuous `while
 ---
 
 ## f. How to Run the Program
-1. **Verify Python Version:** Ensure **Python 3.10 or higher** is installed (required for `match`/`case` syntax). Check your version in a terminal:
-   ```bash
-   python --version
-   ```
-   *(State your exact version here, e.g., `Python 3.12.x`)*
-2. **Download / Clone the Repository:**
-   ```bash
-   git clone <your-github-repository-url>
-   cd <repository-folder>
-   ```
-3. **Run the Script:**
+
+1. **Run the Script:**
    ```bash
    python CNS1001_Project2_Group#_project.py
    ```
-4. **Default Authorization Password:** When prompted to authorize changes or view individual patient records, enter:
+2. **Default Authorization Password:** When prompted to authorize changes or view individual patient records, enter:
    ```text
    admin123
    ```
