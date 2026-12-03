@@ -59,12 +59,6 @@ When executed, `main()` displays a welcome banner and enters a continuous `while
 
 ---
 
-## g. Required Libraries
-* **`datetime` (Python Standard Library):** Used in `date_check()` and medical record creation to parse and validate user-entered dates (`strptime`), enforce past/future date constraints against `datetime.date.today()`, and automatically timestamp new medical records in ISO format (`YYYY-MM-DD`).
-* *No third-party external libraries are required (`requirements.txt` is not needed).*
-
----
-
 ## h. Sample Inputs and Outputs
 ```text
 ==================================================
