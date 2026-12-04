@@ -97,7 +97,6 @@ Would you like to register another Patient? (y/n): n
 ---
 
 ## i. Manual Testing and Validation
-*(Note: Replace or supplement the sample actual outputs below with your pasted terminal outputs or screenshots from your final test run.)*
 
 | Test Case | Input | Expected Output | Actual Output | Result |
 | :--- | :--- | :--- | :--- | :--- |
@@ -107,6 +106,27 @@ Would you like to register another Patient? (y/n): n
 | **4. Empty / whitespace-only input (Boundary)** | First name: `"   "` (spaces/Enter) | `non_empty_text()` rejects blank string and re-prompts user. | `Invalid input! Field cannot be empty.` | Pass |
 | **5. Unauthorized password attempt** | Password: `wrongpass` (3 times) | Rejects each wrong attempt, decrements counter, and discards changes after 3 failures. | `[!] Authorization failed. Changes discarded.` | Pass |
 | **6. Non-existent Patient ID lookup** | Menu: `4`, Patient ID: `PAT-999` | Displays message stating Patient ID was not found without crashing. | `Patient ID not found in system records.` | Pass |
+
+
+### Test Evidence Screenshots
+
+* **Test 1 – Valid Menu & Patient Registration:**  
+  ![Valid Menu and Patient Registration](photos/1.valid_menu_and_patient_registration.png)
+
+* **Test 2 – Invalid Menu Choice:**  
+  ![Invalid Menu Choice](photos/2.invalid_menu_choice.png)
+
+* **Test 3 – Invalid Date Format & Future DOB:**  
+  ![Invalid Date Format and Future DOB](photos/3.invalid_date_format_and_future_DOB.png)
+
+* **Test 4 – Empty / Whitespace Input:**  
+  ![Empty Input Boundary Test](photos/4.No_empty_input.png)
+
+* **Test 5 – Unauthorized Password Attempt:**  
+  ![Unauthorized Password Attempt](photos/5.Unauthorized_password_attempt.png)
+
+* **Test 6 – Non-Existent Patient ID:**  
+  ![Non-Existent Patient Lookup](photos/6.Non-existent_Patient.png)
 
 ---
 
